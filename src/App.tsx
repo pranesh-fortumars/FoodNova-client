@@ -15,13 +15,14 @@ import { SocialLinksSection } from '@/components/SocialLinksSection';
 import { FAQSection } from '@/components/FAQSection';
 import { ContactSection } from '@/components/ContactSection';
 import { PrivacyPolicySection } from '@/components/PrivacyPolicySection';
+import { StandardizationPage } from '@/components/StandardizationPage';
 import { Footer } from '@/components/Footer';
 import { WhatsAppFloatingButton } from '@/components/WhatsAppFloatingButton';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { NotFoundPage } from '@/components/NotFoundPage';
 import { useSmoothAnchorLinks } from '@/lib/scroll';
 
-type Page = 'home' | 'privacy' | '404';
+type Page = 'home' | 'privacy' | 'standardization' | '404';
 
 function App() {
   const [page, setPage] = useState<Page>('home');
@@ -30,25 +31,41 @@ function App() {
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.toLowerCase();
-      if (hash === '#/privacy' || hash === '#privacy') {
+      const pathname = window.location.pathname.toLowerCase();
+
+      if (
+        hash === '#/food-product-standardization' ||
+        hash === '#food-product-standardization' ||
+        pathname === '/food-product-standardization' ||
+        pathname === '/food-product-standardization/'
+      ) {
+        setPage('standardization');
+        window.scrollTo({ top: 0 });
+      } else if (hash === '#/privacy' || hash === '#privacy' || pathname === '/privacy' || pathname === '/privacy/') {
         setPage('privacy');
         window.scrollTo({ top: 0 });
-      } else if (hash === '#/404') {
+      } else if (hash === '#/404' || pathname === '/404') {
         setPage('404');
-      } else if (hash === '' || hash === '#' || hash === '#top') {
+      } else if (hash === '' || hash === '#' || hash === '#top' || hash.startsWith('#')) {
         setPage('home');
         if (hash === '#top') window.scrollTo({ top: 0 });
       }
     };
     handleHash();
     window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+    window.addEventListener('popstate', handleHash);
+    return () => {
+      window.removeEventListener('hashchange', handleHash);
+      window.removeEventListener('popstate', handleHash);
+    };
   }, []);
 
-  const goHome = () => {
-    window.location.hash = '';
+  const goHome = (sectionId?: string) => {
+    window.location.hash = sectionId && sectionId !== 'top' ? `#${sectionId}` : '';
     setPage('home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!sectionId || sectionId === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   if (page === '404') {
@@ -59,7 +76,9 @@ function App() {
     <div className="min-h-screen bg-ivory">
       <Header />
       <main>
-        {page === 'privacy' ? (
+        {page === 'standardization' ? (
+          <StandardizationPage onNavigateHome={goHome} />
+        ) : page === 'privacy' ? (
           <>
             <div className="pt-16 lg:pt-20" />
             <PrivacyPolicySection />

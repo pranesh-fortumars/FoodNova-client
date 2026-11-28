@@ -82,13 +82,29 @@ export function ServicesSection() {
                     </ul>
                   </div>
 
-                  <button
-                    onClick={() => handleServiceClick(service.title)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-mint-600 hover:text-mint-700 transition-colors"
-                  >
-                    {service.cta}
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-4 pt-1">
+                    <button
+                      onClick={() => handleServiceClick(service.title)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint-600 hover:text-mint-700 transition-colors"
+                    >
+                      {service.cta}
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+
+                    {service.id === 'process-improvement' && (
+                      <a
+                        href="/food-product-standardization/"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          window.location.hash = '#/food-product-standardization';
+                        }}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-mint-600 underline decoration-mint-400 decoration-2 underline-offset-4 transition-colors"
+                      >
+                        Learn about food product standardization
+                        <ArrowRight className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </Reveal>
             );
