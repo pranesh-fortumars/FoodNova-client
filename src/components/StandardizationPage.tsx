@@ -51,7 +51,7 @@ interface StandardizationPageProps {
 }
 
 export function StandardizationPage({ onNavigateHome }: StandardizationPageProps) {
-  // Update document title and meta description on mount
+  // Update document title, meta description, and canonical on mount
   useEffect(() => {
     const prevTitle = document.title;
     document.title = 'Food Product Standardization for Small Businesses | FoodNova Consulting';
@@ -65,10 +65,19 @@ export function StandardizationPage({ onNavigateHome }: StandardizationPageProps
       );
     }
 
+    let canonical = document.querySelector('link[rel="canonical"]');
+    const prevCanonical = canonical ? canonical.getAttribute('href') : '';
+    if (canonical) {
+      canonical.setAttribute('href', 'https://www.foodnovaconsulting.in/food-product-standardization/');
+    }
+
     return () => {
       document.title = prevTitle;
       if (metaDesc && prevDesc) {
         metaDesc.setAttribute('content', prevDesc);
+      }
+      if (canonical && prevCanonical) {
+        canonical.setAttribute('href', prevCanonical);
       }
     };
   }, []);

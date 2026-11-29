@@ -48,15 +48,23 @@ export function Header() {
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
     if (id === 'standardization-page') {
-      window.location.hash = '#/food-product-standardization';
+      window.history.pushState({}, '', '/food-product-standardization/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (id === 'top') {
-      if (window.location.hash.includes('food-product-standardization') || window.location.hash.includes('privacy')) {
+      if (window.location.pathname !== '/' && window.location.pathname !== '') {
+        window.history.pushState({}, '', '/');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      } else if (window.location.hash.includes('food-product-standardization') || window.location.hash.includes('privacy')) {
         window.location.hash = '';
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      if (window.location.hash.includes('food-product-standardization') || window.location.hash.includes('privacy')) {
+      if (window.location.pathname !== '/' && window.location.pathname !== '') {
+        window.history.pushState({}, '', `/#${id}`);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        setTimeout(() => scrollToId(id), 100);
+      } else if (window.location.hash.includes('food-product-standardization') || window.location.hash.includes('privacy')) {
         window.location.hash = '';
         setTimeout(() => scrollToId(id), 100);
       } else {

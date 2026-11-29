@@ -29,40 +29,57 @@ function App() {
   useSmoothAnchorLinks();
 
   useEffect(() => {
-    const handleHash = () => {
+    const handleNavigation = () => {
       const hash = window.location.hash.toLowerCase();
       const pathname = window.location.pathname.toLowerCase();
 
       if (
-        hash === '#/food-product-standardization' ||
-        hash === '#food-product-standardization' ||
         pathname === '/food-product-standardization' ||
-        pathname === '/food-product-standardization/'
+        pathname === '/food-product-standardization/' ||
+        hash === '#/food-product-standardization' ||
+        hash === '#food-product-standardization'
       ) {
         setPage('standardization');
         window.scrollTo({ top: 0 });
-      } else if (hash === '#/privacy' || hash === '#privacy' || pathname === '/privacy' || pathname === '/privacy/') {
+      } else if (
+        pathname === '/privacy' ||
+        pathname === '/privacy/' ||
+        hash === '#/privacy' ||
+        hash === '#privacy'
+      ) {
         setPage('privacy');
         window.scrollTo({ top: 0 });
-      } else if (hash === '#/404' || pathname === '/404') {
+      } else if (pathname === '/404' || pathname === '/404/' || hash === '#/404') {
         setPage('404');
-      } else if (hash === '' || hash === '#' || hash === '#top' || hash.startsWith('#')) {
+      } else if (
+        pathname === '/' ||
+        pathname === '' ||
+        hash === '' ||
+        hash === '#' ||
+        hash === '#top' ||
+        hash.startsWith('#')
+      ) {
         setPage('home');
-        if (hash === '#top') window.scrollTo({ top: 0 });
+        if (hash === '#top' || (!hash && pathname === '/')) {
+          window.scrollTo({ top: 0 });
+        }
+      } else {
+        setPage('404');
       }
     };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    window.addEventListener('popstate', handleHash);
+
+    handleNavigation();
+    window.addEventListener('hashchange', handleNavigation);
+    window.addEventListener('popstate', handleNavigation);
     return () => {
-      window.removeEventListener('hashchange', handleHash);
-      window.removeEventListener('popstate', handleHash);
+      window.removeEventListener('hashchange', handleNavigation);
+      window.removeEventListener('popstate', handleNavigation);
     };
   }, []);
 
   const goHome = (sectionId?: string) => {
-    window.location.hash = sectionId && sectionId !== 'top' ? `#${sectionId}` : '';
-    setPage('home');
+    window.history.pushState({}, '', sectionId && sectionId !== 'top' ? `/#${sectionId}` : '/');
+    window.dispatchEvent(new PopStateEvent('popstate'));
     if (!sectionId || sectionId === 'top') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }

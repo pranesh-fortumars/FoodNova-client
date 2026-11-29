@@ -96,7 +96,8 @@ export function ServicesSection() {
                         href="/food-product-standardization/"
                         onClick={(e) => {
                           e.preventDefault();
-                          window.location.hash = '#/food-product-standardization';
+                          window.history.pushState({}, '', '/food-product-standardization/');
+                          window.dispatchEvent(new PopStateEvent('popstate'));
                         }}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-mint-600 underline decoration-mint-400 decoration-2 underline-offset-4 transition-colors"
                       >
