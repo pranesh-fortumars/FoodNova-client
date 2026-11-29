@@ -86,12 +86,12 @@ export function Header() {
           <div className="flex h-16 lg:h-20 items-center justify-between">
             <Logo variant={scrolled ? 'dark' : 'dark'} />
 
-            <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main navigation">
               {NAV_LINKS.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
+                  className={`px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
                     active === link.id
                       ? 'text-mint-600 bg-mint-50'
                       : 'text-navy/70 hover:text-navy hover:bg-navy/5'
@@ -102,17 +102,19 @@ export function Header() {
               ))}
             </nav>
 
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-4 flex-shrink-0">
               <a
                 href={BUSINESS.phoneLink}
-                className="flex items-center gap-1.5 text-sm font-medium text-navy/60 hover:text-navy transition-colors"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-navy/10 bg-white/70 hover:bg-white text-xs font-semibold text-navy hover:text-mint-600 transition-all shadow-sm whitespace-nowrap"
               >
-                <Phone className="h-4 w-4" />
-                <span className="hidden xl:inline">{BUSINESS.phone}</span>
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-mint-50 text-mint-600">
+                  <Phone className="h-3.5 w-3.5" />
+                </div>
+                <span>{BUSINESS.phone}</span>
               </a>
               <button
                 onClick={() => handleNavClick('contact')}
-                className="rounded-full bg-navy text-white px-5 py-2.5 text-sm font-semibold hover:bg-navy-700 transition-colors shadow-sm"
+                className="rounded-full bg-navy text-white px-5 py-2.5 text-sm font-semibold hover:bg-navy-700 transition-colors shadow-sm whitespace-nowrap"
               >
                 Discuss Your Project
               </button>
