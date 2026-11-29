@@ -92,6 +92,18 @@ Website for **FoodNova Consulting**, a food product development and R&D consulta
     - Comprehensive interactive enquiry form with real-time validation and WhatsApp fallback prefilling full project details
 16. **Floating WhatsApp Button (`src/components/WhatsAppFloatingButton.tsx`)**
 17. **Privacy Policy (`src/components/PrivacyPolicySection.tsx`) & 404 Page (`src/components/NotFoundPage.tsx`)**
+18. **Client Video Testimonials (`src/components/TestimonialSection.tsx`):**
+    - Dual video player with smooth interactive switcher tabs and controls.
+    - High-definition portrait videos (`/testimonial-video.mp4` & `/testimonial-video-2.mp4`) hosted locally in `public/`.
+19. **Food Product Standardization Page (`src/components/StandardizationPage.tsx`):**
+    - Dedicated page tailored for home-based and small food businesses.
+    - Covers products worked with (spices, masalas, snacks, confectionery, RTE/RTC/RTD, dairy), 4-stage workflow, deliverables, trial parameters, and geographic coverage (Erode/Namakkal visits & Pan-India courier).
+    - Two direct WhatsApp enquiry actions (`https://wa.me/919345417620`) and crawler-visible text fallback in `index.html`.
+20. **SEO & Brand Social Sharing (`index.html`, `public/`):**
+    - Clean official emblem Open Graph social share banner (`public/og-image.png`).
+    - Canonical URL configured to `https://www.foodnovaconsulting.in/`.
+    - Schema.org linked data knowledge graph, dynamic sitemap (`public/sitemap.xml`), and robots configuration (`public/robots.txt`).
+    - High-resolution 2K retina founder photo (`public/founder-joshika.jpg`) with focal preservation.
 
 ---
 
