@@ -151,10 +151,8 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-
-    <!-- Crawler-visible initial text for search engines before client JS hydration -->
-    <noscript>
+    <div id="root">
+      <!-- Initial server-delivered HTML visible to search engine crawlers before JavaScript runs -->
       <header>
         <h1>FoodNova Consulting — Food Product Development &amp; R&amp;D Consulting</h1>
         <p>Science-driven food product development, formulation, process improvement, and practical R&amp;D support for food entrepreneurs and growing businesses. Based in Komarapalayam, Namakkal District, Tamil Nadu, India.</p>
@@ -191,7 +189,7 @@
         <p>FoodNova visits customers in the Erode and Namakkal districts and offers courier-based food product development across India.</p>
         <p>Connect with FoodNova Consulting on WhatsApp: <a href="https://wa.me/919345417620">https://wa.me/919345417620</a></p>
       </section>
-    </noscript>
+    </div>
 
     <script type="module" src="/src/main.tsx"></script>
   </body>
