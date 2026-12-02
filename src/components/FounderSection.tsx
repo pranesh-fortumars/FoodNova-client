@@ -68,7 +68,6 @@ export function FounderSection() {
                 <p className="font-serif text-lg lg:text-xl text-navy italic leading-relaxed">
                   &ldquo;Every product has its own technical challenges. My approach is to understand the product brief, work through the formulation, evaluate feedback, and refine the product toward the agreed objectives.&rdquo;
                 </p>
-                <p className="text-xs text-slate-light mt-2">Suggested website copy for founder approval.</p>
               </blockquote>
             </Reveal>
 

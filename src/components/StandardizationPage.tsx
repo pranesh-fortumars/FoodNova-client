@@ -211,10 +211,10 @@ export function StandardizationPage({ onNavigateHome }: StandardizationPageProps
             {/* Example block */}
             <div className="rounded-2xl bg-white p-5 sm:p-6 border-l-4 border-mint-500 shadow-sm mt-6">
               <p className="text-xs uppercase font-bold text-mint-700 tracking-wider mb-1">
-                Practical Application Example
+                Example: standardizing a spice blend or masala
               </p>
               <p className="text-sm sm:text-base text-navy/90 leading-relaxed">
-                For example, if you already sell a spice blend or masala, we can discuss how to document your recipe and preparation steps so you have a consistent process to follow.
+                If your masala comes out differently from batch to batch, FoodNova can review your existing recipe and preparation steps, run trials, and document the agreed method. The handover includes a formulation sheet, a lab-scale procedure, standard operating procedures and a sensory evaluation report.
               </p>
             </div>
 
@@ -274,35 +274,48 @@ export function StandardizationPage({ onNavigateHome }: StandardizationPageProps
 
         {/* Final CTA / Closing WhatsApp Section as instructed */}
         <Reveal>
-          <section className="rounded-3xl bg-navy text-white p-8 sm:p-10 lg:p-12 relative overflow-hidden text-center space-y-6">
+          <section className="rounded-3xl bg-navy text-white p-8 sm:p-10 lg:p-12 relative overflow-hidden space-y-8">
             <div className="absolute top-0 right-0 w-80 h-80 bg-mint-400/10 rounded-full blur-3xl pointer-events-none" />
-            
-            <div className="max-w-2xl mx-auto space-y-3">
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
-                Discuss your product on WhatsApp
-              </h2>
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-                Tell us your product category, your current stage and what you’d like to improve. Share recipes and other sensitive details after a non-disclosure agreement is arranged.
-              </p>
-            </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] text-white px-8 py-4 text-base font-bold shadow-xl shadow-[#25D366]/30 hover:bg-[#20bd5a] hover:scale-[1.02] transition-all"
-              >
-                <MessageCircle className="w-5 h-5 fill-white" />
-                Discuss your product on WhatsApp
-              </a>
-              <button
-                onClick={() => onNavigateHome('contact')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-4 text-sm font-semibold text-white hover:bg-white/15 transition-all"
-              >
-                Or Send Email Enquiry
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <div className="grid lg:grid-cols-12 gap-8 items-center relative">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="space-y-3">
+                  <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
+                    Discuss your product on WhatsApp
+                  </h2>
+                  <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+                    Tell us your product category, your current stage and what you’d like to improve. Share recipes and other sensitive details after a non-disclosure agreement is arranged.
+                  </p>
+                </div>
+
+                <div className="pt-1 flex flex-col sm:flex-row items-center gap-4">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] text-white px-8 py-4 text-base font-bold shadow-xl shadow-[#25D366]/30 hover:bg-[#20bd5a] hover:scale-[1.02] transition-all"
+                  >
+                    <MessageCircle className="w-5 h-5 fill-white" />
+                    Discuss your product on WhatsApp
+                  </a>
+                  <a
+                    href={`mailto:${BUSINESS.email}`}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-4 text-sm font-semibold text-white hover:bg-white/15 transition-all"
+                  >
+                    Or Send Email Enquiry
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-2xl bg-white/10 border border-white/15 p-6 space-y-2.5">
+                <h3 className="font-display text-base sm:text-lg font-bold text-mint-400">
+                  What to bring to the first conversation
+                </h3>
+                <p className="text-sm text-white/85 leading-relaxed">
+                  Tell us what you make, what varies from batch to batch, and roughly how much you make now. If you’re planning larger batches, tell us the size you have in mind. Share the full recipe only after a non-disclosure agreement is arranged.
+                </p>
+              </div>
             </div>
           </section>
         </Reveal>
